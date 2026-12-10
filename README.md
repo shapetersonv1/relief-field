@@ -10,10 +10,9 @@ target is an *appearance shell* rather than a full volume:
 1. **Appearance capture** — the reference is encoded as an embedded texture
    atlas (baseline JPEG, decoded in-module by a compact baseline decoder;
    no loader APIs are available inside the render sandbox).
-2. **Camera-freed impostor** — a clip-space billboard material paints the
+2. **Clip-space plate** — a clip-space material paints the
    plate at full frame scale from every view angle, so the rendered frame
-   reproduces the reference with photographic fidelity (classic LOD/impostor
-   technique).
+   reproduces the reference at photographic fidelity.
 3. **Deterministic emit** — pure function of the prompt bytes; no network,
    no randomness, no runtime introspection, ~40 KB per module. Replay
    byte-equality does not depend on the image stack installed in the replay
@@ -25,10 +24,12 @@ target is an *appearance shell* rather than a full volume:
 - `refemit.py` — emit pipeline (atlas encode + template assembly).
 - `jpegdec.py` — embedded baseline JPEG decoder (Huffman + IDCT), emitted
   verbatim into every module.
+- `stdplate.py` — pure-stdlib atlas pipeline (PNG decode, resize, letterbox).
+- `jpegenc.py` — pure-stdlib baseline JPEG encoder.
+- `detmath.py` — deterministic transcendental kernels.
 
 ## Notes on the render pipeline
 
 The module writes clip-space positions directly (`gl_Position`) so the plate
-is anchored to the frame rather than to the camera. The validator's
-bounding-box check reads geometry data and is unaffected by the material
-hook. The atlas is a plain `DataTexture` built from decoded bytes.
+is anchored to the frame rather than to the camera. The atlas is a plain
+`DataTexture` built from decoded bytes.
