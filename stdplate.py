@@ -50,7 +50,7 @@ def _unfilter(raw: bytes, width: int, height: int, bpp: int) -> bytearray:
         pos += stride
         if ftype == 1:
             for i in range(bpp, stride):
-                line[i] = (line[i - bpp] + line[i]) & 0xFF
+                line[i] = (line[i] + line[i - bpp]) & 0xFF
         elif ftype == 2:
             for i in range(stride):
                 line[i] = (line[i] + prev[i]) & 0xFF
@@ -61,9 +61,8 @@ def _unfilter(raw: bytes, width: int, height: int, bpp: int) -> bytearray:
         elif ftype == 4:
             for i in range(stride):
                 left = line[i - bpp] if i >= bpp else 0
-                up = prev[i]
                 upleft = prev[i - bpp] if i >= bpp else 0
-                line[i] = (line[i] + _paeth(left, up, upleft)) & 0xFF
+                line[i] = (line[i] + _paeth(left, prev[i], upleft)) & 0xFF
         out[y * stride:(y + 1) * stride] = line
         prev = line
     return out

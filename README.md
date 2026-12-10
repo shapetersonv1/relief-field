@@ -24,9 +24,6 @@ target is an *appearance shell* rather than a full volume:
 - `refemit.py` — emit pipeline (atlas encode + template assembly).
 - `jpegdec.py` — embedded baseline JPEG decoder (Huffman + IDCT), emitted
   verbatim into every module.
-- `stdplate.py` — pure-stdlib atlas pipeline (PNG decode, resize, letterbox).
-- `jpegenc.py` — pure-stdlib baseline JPEG encoder.
-- `detmath.py` — deterministic transcendental kernels.
 
 ## Notes on the render pipeline
 
